@@ -2,29 +2,29 @@
 
 ```ruby
 = navbar brand: 'My great app', brand_link: '/home', fixed: :top, responsive: true do
-  = menu_group class: 'foo', id: 'menu' do
-    = menu_text 'Pick an option:'
-    = menu_item "Home", root_path
-    = menu_item "About Us", about_us_path
-    = menu_item contact_path do
+  = navbar_group class: 'foo', id: 'menu' do
+    = navbar_text 'Pick an option:'
+    = navbar_item "Home", root_path
+    = navbar_item "About Us", about_us_path
+    = navbar_item contact_path do
       = image_tag 'contact.jpg'
       Contact Us!
-    = menu_divider
-    = drop_down "Stuff" do
-      = drop_down_header 'Great stuff!'
-      = menu_item "One", one_path
-      = menu_item "Two", two_path
-      = menu_item "Three", three_path
+    = navbar_divider
+    = navbar_dropdown "Stuff" do
+      = navbar_dropdown_header 'Great stuff!'
+      = navbar_item "One", one_path
+      = navbar_item "Two", two_path
+      = navbar_item "Three", three_path
       - if current_user.admin?
-        = drop_down_divider
-        = sub_drop_down 'Admin Stuff' do
-          = menu_item "Admin Dashboard", admin_path
-          = menu_item "Users", admin_users_path
-  = menu_group pull: 'right' do
+        = navbar_dropdown_divider
+        = navbar_sub_dropdown 'Admin Stuff' do
+          = navbar_item "Admin Dashboard", admin_path
+          = navbar_item "Users", admin_users_path
+  = navbar_group pull: 'right' do
     - if current_user
-      = menu_item "Log Out", log_out_path
+      = navbar_item "Log Out", log_out_path
     - else
-      = menu_item "Log In", log_in_path
+      = navbar_item "Log In", log_in_path
 ```
 
 ### Methods
@@ -145,12 +145,12 @@ generates:
 </div>
 ```
 
-#### brand_link
+#### navbar_brand_link
 
 This method generates a menu divider, to be used in a `navbar`.
 
 ```haml
-= brand_link 'My App', '/home'
+= navbar_brand_link 'My App', '/home'
 ```
 
 generates:
@@ -161,12 +161,12 @@ generates:
 
 If the path (`/home` in this case) is not specified, it defaults to `/`.
 
-#### menu_text
+#### navbar_text
 
 This method generates some menu text, to be used in a `navbar`.
 
 ```haml
-= menu_text 'Select a option:'
+= navbar_text 'Select a option:'
 ```
 
 generates:
@@ -180,7 +180,7 @@ generates:
 A option can be supplied to make the text float to the right or left:
 
 ```haml
-= menu_text 'Select a option:', :right
+= navbar_text 'Select a option:', :right
 ```
 
 generates:
@@ -194,7 +194,7 @@ generates:
 The content can alternatively be supplied in a block:
 
 ```haml
-= menu_text do
+= navbar_text do
   Current country:
   = image_text 'flags/en.jpg'
 ```
@@ -208,12 +208,12 @@ generates:
 </p>
 ```
 
-#### menu_group
+#### navbar_group
 
 This method generates a menu group, to be used in a `navbar`.
 
 ```haml
-= menu_group
+= navbar_group
 ```
 
 generates:
@@ -226,7 +226,7 @@ generates:
 The content of the menu group is supplied by the blocks:
 
 ```haml
-= menu_group do
+= navbar_group do
   Yay!
 ```
 
@@ -241,7 +241,7 @@ generates:
 You can add a `pull` option to make the group float to the right or left, and add more classes and other attributes:
 
 ```haml
-= menu_group pull: 'right', class: 'large', id: 'menu'
+= navbar_group pull: 'right', class: 'large', id: 'menu'
 ```
 
 generates:
@@ -251,12 +251,12 @@ generates:
 </ul>
 ```
 
-#### menu_item
+#### navbar_item
 
-This method generates a menu item, to be used in a `menu_group`.
+This method generates a menu item, to be used in a `navbar_group`.
 
 ```haml
-= menu_item 'Home', '/home'
+= navbar_item 'Home', '/home'
 ```
 
 generates:
@@ -274,7 +274,7 @@ If the path (`/home` in this case) is not specified, it defaults to `#`.
 You can also use a block (e.g., in case the link name is more than a single word):
 
 ```haml
-= menu_item /home' do
+= navbar_item /home' do
   = image_tag 'home.png'
   Home
 ```
@@ -293,7 +293,7 @@ generates:
 You can add options that will be passed on to the `li` and `a` elements:
 
 ```haml
-= menu_item 'Home', '/home', { class: 'list-item' }, { id: 'home' }
+= navbar_item 'Home', '/home', { class: 'list-item' }, { id: 'home' }
 ```
 
 generates:
@@ -309,7 +309,7 @@ generates:
 If the specified path/URL is the [current url](#set-current_url_method-required), it will be marked as `active`. Note that it doesn't matter if you link to a full URL or just the path, or if `BootstrapNavbar.configuration.current_url_method` returns a full URL or just the path, it will work regardless.
 
 ```haml
-= menu_item 'Home', '/home'
+= navbar_item 'Home', '/home'
 ```
 
 generates:
@@ -324,12 +324,12 @@ generates:
 </li>
 ```
 
-#### menu_divider
+#### navbar_divider
 
-This method generates a menu divider, to be used in a `menu_group`.
+This method generates a menu divider, to be used in a `navbar_group`.
 
 ```haml
-= menu_divider
+= navbar_divider
 ```
 
 generates:
@@ -338,12 +338,12 @@ generates:
 <li class="divider-vertical"></li>
 ```
 
-#### drop_down
+#### navbar_dropdown
 
-This method generates a dropdown, to be used in a `menu_group`.
+This method generates a dropdown, to be used in a `navbar_group`.
 
 ```haml
-= drop_down 'Settings'
+= navbar_dropdown 'Settings'
 ```
 
 generates:
@@ -358,12 +358,12 @@ generates:
 </li>
 ```
 
-The content of the dropdown can be defined in the block using `menu_item`s:
+The content of the dropdown can be defined in the block using `navbar_item`s:
 
 ```haml
-= drop_down 'Settings' do
-  = menu_item 'Basic', '/settings/basic'
-  = menu_item 'Advanced', '/settings/advanced'
+= navbar_dropdown 'Settings' do
+  = navbar_item 'Basic', '/settings/basic'
+  = navbar_item 'Advanced', '/settings/advanced'
 ```
 
 generates:
@@ -388,12 +388,12 @@ generates:
 </li>
 ```
 
-#### sub_drop_down
+#### navbar_sub_dropdown
 
-This method generates a sub dropdown, to be used in a `drop_down`.
+This method generates a sub dropdown, to be used in a `navbar_dropdown`.
 
 ```haml
-= sub_drop_down 'Admin Settings'
+= navbar_sub_dropdown 'Admin Settings'
 ```
 
 generates:
@@ -408,12 +408,12 @@ generates:
 </li>
 ```
 
-Just like in the `drop_down`, the content of the sub dropdown is defined in the block:
+Just like in the `navbar_dropdown`, the content of the sub dropdown is defined in the block:
 
 ```haml
-= sub_drop_down 'Admin Settings' do
-  = menu_item 'Users', '/settings/admin/users'
-  = menu_item 'Stats', '/settings/admin/stats'
+= navbar_sub_dropdown 'Admin Settings' do
+  = navbar_item 'Users', '/settings/admin/users'
+  = navbar_item 'Stats', '/settings/admin/stats'
 ```
 
 generates:
@@ -438,12 +438,12 @@ generates:
 </li>
 ```
 
-#### drop_down_divider
+#### navbar_dropdown_divider
 
-This method generates a dropdown divider, to be used in a `drop_down` or `sub_drop_down`.
+This method generates a dropdown divider, to be used in a `navbar_dropdown` or `navbar_sub_dropdown`.
 
 ```haml
-= drop_down_divider
+= navbar_dropdown_divider
 ```
 
 generates:
@@ -452,12 +452,12 @@ generates:
 <li class="divider"></li>
 ```
 
-#### drop_down_header
+#### navbar_dropdown_header
 
-This method generates a dropdown header, to be used in a `drop_down` or `sub_drop_down`.
+This method generates a dropdown header, to be used in a `navbar_dropdown` or `navbar_sub_dropdown`.
 
 ```haml
-= drop_down_header 'Important!'
+= navbar_dropdown_header 'Important!'
 ```
 
 generates:
