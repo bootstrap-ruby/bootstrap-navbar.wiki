@@ -346,7 +346,7 @@ If the path (`/home` in this case) is not specified, it defaults to `#`.
 You can also use a block (e.g., in case the link name is more than a single word):
 
 ```haml
-= navbar_item /home' do
+= navbar_item '/home' do
   = image_tag 'home.png'
   Home
 ```
