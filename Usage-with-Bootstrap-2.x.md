@@ -1,6 +1,6 @@
 ### Full example
 
-![Full example](http://cl.ly/image/0M1H1P3D3q19)
+![Full example](http://f.cl.ly/items/3M2c3g3w423X420S2Y3F/2013-11-27_1623.png)
 
 ```ruby
 = navbar brand: 'My great app', brand_link: '/home', fixed: :top, responsive: true do
