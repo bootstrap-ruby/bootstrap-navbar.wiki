@@ -5,28 +5,28 @@
 ```ruby
 = navbar brand: 'My great app', brand_link: '/home', fixed: :top, responsive: true do
   = navbar_group class: 'foo', id: 'menu' do
-    = navbar_text 'Pick an option:'
-    = navbar_item "Home", root_path
-    = navbar_item "About Us", about_us_path
-    = navbar_item contact_path do
-      = image_tag 'contact.jpg'
+    = navbar_text 'Pick an option:', 'left'
+    = navbar_item "Home", '/'
+    = navbar_item "About Us", '/about-us'
+    = navbar_item '/contact' do
+      %i.icon-hand-right
       Contact Us!
     = navbar_divider
     = navbar_dropdown "Stuff" do
       = navbar_dropdown_header 'Great stuff!'
-      = navbar_item "One", one_path
-      = navbar_item "Two", two_path
-      = navbar_item "Three", three_path
+      = navbar_item "One", '/one'
+      = navbar_item "Two", '/two'
+      = navbar_item "Three", '/three'
       - if current_user.admin?
         = navbar_dropdown_divider
         = navbar_sub_dropdown 'Admin Stuff' do
-          = navbar_item "Admin Dashboard", admin_path
-          = navbar_item "Users", admin_users_path
+          = navbar_item "Admin Dashboard", '/admin'
+          = navbar_item "Users", '/admin/users'
   = navbar_group pull: 'right' do
     - if current_user
-      = navbar_item "Log Out", log_out_path
+      = navbar_item "Log Out", '/logout'
     - else
-      = navbar_item "Log In", log_in_path
+      = navbar_item "Log In", '/login'
 ```
 
 ### Methods
