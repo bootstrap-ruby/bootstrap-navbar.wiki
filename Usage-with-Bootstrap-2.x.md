@@ -29,6 +29,75 @@
       = navbar_item "Log In", '/login'
 ```
 
+generates:
+
+```html
+<div class="navbar navbar-fixed-top">
+  <div class="navbar-inner">
+    <div class="container">
+      <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+        <span class='icon-bar'></span>
+        <span class='icon-bar'></span>
+        <span class='icon-bar'></span>
+      </a>
+      <a href="/home" class="brand">My great app</a>
+      <div class="nav-collapse collapse">
+        <ul class="nav foo" id="menu">
+          <p class="navbar-text pull-left">Pick an option:</p>
+          <li class="active">
+            <a href="/">Home</a>
+          </li>
+          <li>
+            <a href="/about-us">About Us</a>
+          </li>
+          <li>
+            <a href="/contact">
+              <i class='icon-hand-right'></i>
+              Contact Us!
+            </a>
+          </li>
+          <li class="divider-vertical"></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+              Stuff
+              <b class="caret"></b>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="nav-header">Great stuff!</li>
+              <li>
+                <a href="/one">One</a>
+              </li>
+              <li>
+                <a href="/two">Two</a>
+              </li>
+              <li>
+                <a href="/three">Three</a>
+              </li>
+              <li class="divider"></li>
+              <li class="dropdown-submenu">
+                <a href="#">Admin Stuff</a>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a href="/admin">Admin Dashboard</a>
+                  </li>
+                  <li>
+                    <a href="/admin/users">Users</a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="nav pull-right">
+          <li>
+            <a href="/logout">Log Out</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+```
 ### Methods
 
 #### navbar
