@@ -132,7 +132,7 @@ generates:
 
 If only `brand` is defined, `brand_link` defaults to `/`.
 
-By default the navbar content is nested inside a `<div class="container">`. If you don't want this, add the option `container=false`:
+By default the navbar content is nested inside a `<div class="container">`. If you don't want this, set the `container` option to `false`:
 
 ```haml
 = navbar container: false
