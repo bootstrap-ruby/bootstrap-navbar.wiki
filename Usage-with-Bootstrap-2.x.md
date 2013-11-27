@@ -1,5 +1,7 @@
 ### Full example
 
+![Full example](http://cl.ly/image/0M1H1P3D3q19)
+
 ```ruby
 = navbar brand: 'My great app', brand_link: '/home', fixed: :top, responsive: true do
   = navbar_group class: 'foo', id: 'menu' do
