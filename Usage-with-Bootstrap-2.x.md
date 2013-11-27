@@ -98,6 +98,7 @@ generates:
   </div>
 </div>
 ```
+
 ### Methods
 
 #### navbar
