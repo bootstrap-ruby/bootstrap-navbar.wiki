@@ -16,12 +16,12 @@
       = navbar_item "One", '/one'
       = navbar_item "Two", '/two'
       = navbar_item "Three", '/three'
-      - if current_user.admin?
+      - if true # check if user is admin, maybe like "if current_user.try(:admin?)"
         = navbar_dropdown_divider
         = navbar_item "Admin Dashboard", '/admin'
         = navbar_item "Users", '/admin/users'
   = navbar_group align: 'right' do
-    - if current_user
+    - if true # check if user is logged in, maybe like "if current_user.present?"
       = navbar_item "Log Out", '/logout'
     - else
       = navbar_item "Log In", '/login'
