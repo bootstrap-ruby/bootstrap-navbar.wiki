@@ -155,6 +155,31 @@ generates:
 </nav>
 ```
 
+Since Bootstrap 3.1.0, a fluid container is supported that uses the maximum available width of the screen. To use this fluid container, set the `container` option to `fluid`:
+
+```haml
+= navbar container: 'fluid'
+```
+
+generates:
+
+```html
+<nav class="navbar navbar-default" role="navigation">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapsable">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="navbar-collapsable">
+    </div>
+  </div>
+</nav>
+```
+
 #### navbar_text
 
 This method generates some menu text, to be used in a `navbar`.
