@@ -1,30 +1,36 @@
+### Version
+
+These instructions are valid for the [latest released version of the bootstrap-navbar gem](https://rubygems.org/gems/bootstrap-navbar).
+
 ### Full example
 
 ![Full example](http://f.cl.ly/items/3r303n1t2V3b1D3l163W/bootstrap-navbar-3-screenshot.png)
 
 ```ruby
-= navbar brand: 'My great app', brand_link: '/home', fixed: :top do
-  = navbar_group class: 'foo', id: 'menu' do
-    = navbar_text 'Pick an option:'
-    = navbar_item "Home", '/'
-    = navbar_item "About Us", '/about-us'
-    = navbar_item '/contact' do
-      %span.glyphicon.glyphicon-hand-right
-      Contact Us!
-    = navbar_dropdown "Stuff" do
-      = navbar_dropdown_header 'Great stuff!'
-      = navbar_item "One", '/one'
-      = navbar_item "Two", '/two'
-      = navbar_item "Three", '/three'
-      - if true # check if user is admin, maybe like "if current_user.try(:admin?)"
-        = navbar_dropdown_divider
-        = navbar_item "Admin Dashboard", '/admin'
-        = navbar_item "Users", '/admin/users'
-  = navbar_group align: 'right' do
-    - if true # check if user is logged in, maybe like "if current_user.present?"
-      = navbar_item "Log Out", '/logout'
-    - else
-      = navbar_item "Log In", '/login'
+= navbar fixed: :top do
+  = navbar_header brand: 'My great app', brand_link: '/home'
+  = navbar_collapse do
+    = navbar_group class: 'foo', id: 'menu' do
+      = navbar_text 'Pick an option:'
+      = navbar_item "Home", '/'
+      = navbar_item "About Us", '/about-us'
+      = navbar_item '/contact' do
+        %span.glyphicon.glyphicon-hand-right
+        Contact Us!
+      = navbar_dropdown "Stuff" do
+        = navbar_dropdown_header 'Great stuff!'
+        = navbar_item "One", '/one'
+        = navbar_item "Two", '/two'
+        = navbar_item "Three", '/three'
+        - if true # check if user is admin, maybe like "if current_user.try(:admin?)"
+          = navbar_dropdown_divider
+          = navbar_item "Admin Dashboard", '/admin'
+          = navbar_item "Users", '/admin/users'
+    = navbar_group align: 'right' do
+      - if true # check if user is logged in, maybe like "if current_user.present?"
+        = navbar_item "Log Out", '/logout'
+      - else
+        = navbar_item "Log In", '/login'
 ```
 
 generates:
@@ -73,11 +79,12 @@ generates:
 </nav>
 ```
 
+
 ### Methods
 
 #### navbar
 
-This method sets up the basic structure of a navbar.
+This method generates the navbar wrapper.
 
 ```haml
 = navbar
@@ -88,51 +95,13 @@ generates:
 ```html
 <nav class="navbar navbar-default" role="navigation">
   <div class="container">
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapsable">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
-    </div>
-    <div class="collapse navbar-collapse" id="navbar-collapsable">
-    </div>
   </div>
 </nav>
 ```
 
-The content of the navbar is supplied by the block and the available options. Options `brand` and `brand_link` autogenerate the brand link:
+The content of the navbar is supplied by the block and the available options.
 
-```haml
-= navbar brand: 'My great app', brand_link: '/start'
-```
-
-generates:
-
-```html
-<nav class="navbar navbar-default" role="navigation">
-  <div class="container">
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapsable">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
-      <a href="/start" class="navbar-brand">
-        My great app
-      </a>
-    </div>
-    <div class="collapse navbar-collapse" id="navbar-collapsable">
-    </div>
-  </div>
-</nav>
-```
-
-If only `brand` is defined, `brand_link` defaults to `/`.
-
-By default the navbar content is nested inside a `<div class="container">`. If you don't want this, set the `container` option to `false`:
+By default the generated code includes a `<div class="container">`. If you don't want this, set the `container` option to `false`:
 
 ```haml
 = navbar container: false
@@ -180,9 +149,72 @@ generates:
 </nav>
 ```
 
+
+#### navbar_header
+
+This method generates the header part of the navbar.
+
+```haml
+= navbar_header
+```
+
+generates:
+
+```html
+<div class="navbar-header">
+  <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapsable">
+    <span class="sr-only">Toggle navigation</span>
+    <span class="icon-bar"></span>
+    <span class="icon-bar"></span>
+    <span class="icon-bar"></span>
+  </button>
+</div>
+```
+
+Options `brand` and `brand_link` autogenerate the brand link:
+
+```haml
+= navbar_header brand: 'My great app', brand_link: '/start'
+```
+
+generates:
+
+```html
+<div class="navbar-header">
+  <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapsable">
+    <span class="sr-only">Toggle navigation</span>
+    <span class="icon-bar"></span>
+    <span class="icon-bar"></span>
+    <span class="icon-bar"></span>
+  </button>
+  <a href="/start" class="navbar-brand">
+    My great app
+  </a>
+</div>
+```
+
+If only `brand` is defined, `brand_link` defaults to `/`.
+
+
+#### navbar_collapse
+
+This method generates the collapsable part of the navbar.
+
+```haml
+= navbar_collapse
+```
+
+generates:
+
+```html
+<div class="collapse navbar-collapse" id="navbar-collapsable">
+</div>
+```
+
+
 #### navbar_text
 
-This method generates some menu text, to be used in a `navbar`.
+This method generates some menu text, to be used in `navbar_collapse`.
 
 ```haml
 = navbar_text 'Select a option:'
@@ -229,7 +261,7 @@ generates:
 
 #### navbar_group
 
-This method generates a menu group, to be used in a `navbar`.
+This method generates a menu group, to be used in `navbar_collapse`.
 
 ```haml
 = navbar_group
@@ -345,7 +377,7 @@ generates:
 
 #### navbar_form
 
-This method generates a form, to be used in a `navbar`.
+This method generates a form, to be used in `navbar_collapse`.
 
 ```haml
 = navbar_form
@@ -373,7 +405,7 @@ generates:
 
 #### navbar_button
 
-This method generates a button, to be used in a `navbar`.
+This method generates a button, to be used in `navbar_collapse`.
 
 ```haml
 = navbar_button 'Click here!'
