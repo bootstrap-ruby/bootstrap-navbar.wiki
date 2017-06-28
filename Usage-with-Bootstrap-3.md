@@ -274,7 +274,7 @@ generates:
 </ul>
 ```
 
-The content of the menu group is supplied by the blocks:
+The content of the menu group is supplied by the block:
 
 ```haml
 = navbar_group do
